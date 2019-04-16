@@ -21,6 +21,11 @@ Pass: robotseverywhere
 ```
 
 2. ssh into the pi with `ssh ubuntu@10.42.0.1`, the password is `ubuntu`.
+
+Note: in the case that ssh-ing into the pi gives you trouble on the first try, add the key to your known hosts:
+
+`ssh-keygen -R 10.42.0.1`
+
 3. Now we'll change the hostname of this pi to reflect the vehicle this device belongs to. We'll use Ubiquity's `pifi` networking utility to set the hostname. `sudo pifi set-hostname "white_pi"` for the white v2v vehicle for example.
 4. Then disable the access point and connect the pi to a network for usage with ROS. Run `sudo pifi add "SSID" "PASSWORD"`. In the UAV lab the v2v project uses its own network/router:
 
@@ -32,7 +37,7 @@ sudo pifi add "8 Via Robotics" "rosrouter"
 5. Find the pi's new IP address on this network (by accessing the router's administration page for example) and ssh back into it to test ros is working.
 6. To test that ros is working properly try running `roscore`. If it comes up with network related errors try reseting the following environment variables:
 
-**ROS Network Setup**
+### ROS Network Setup
 
 ```
 export ROS_HOSTNAME=localhost
