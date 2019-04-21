@@ -7,7 +7,7 @@ The v2v project maintains its own Raspberry Pi image which is ready to use with 
 
 ### Install Instructions
 
-1. Download the zipped image file from our Google Drive [here](https://drive.google.com/open?id=1tmHx_Uq52bamYr-GzQjtTrJsXn3OgjC3), it is not necessary to unzip it.
+1. Download the zipped image file from our Google Drive [here](https://drive.google.com/drive/folders/1qQQZe3uNSqswM2j4nVVezfpld9HiHE4D?usp=sharing), it is not necessary to unzip it.
 2. Download Etcher, a GUI image flashing tool, available [here](https://www.balena.io/etcher/).
 3. Plug the SD card into your computer and flash the device using Etcher, be sure to select the correct storage device and zipped image file.
 
