@@ -1,5 +1,4 @@
-### TODO: This page is a work in progress - Trey
-
+# Background
 ROS allows us to network multiple machines together, all using the same `roscore`, so that nodes on different vehicles, or a host laptop can all communicate.
 
 This wiki page references material from the ROS wiki pages for [Network Setup](http://wiki.ros.org/ROS/NetworkSetup#Name_resolution) and [Running ROS on Mulitple Machines](http://wiki.ros.org/ROS/Tutorials/MultipleMachines).
@@ -33,3 +32,44 @@ There are three important ROS environment variables that help to control network
 * environment variables persist only for each terminal session, not globally on your system. To get them to persist, add the proper export commands **to your .bashrc file**.
 
 * `ROS_MASTER_URI` has a prefix and a portsuffix, ex: `export ROS_MASTER_URI=http://trey-thinkpad:11311`
+
+# Instructions for the v2v network setup
+1. We use static IPs for all raspberry pis and laptops on the 8 Via Robotics network in the lab configured via the NETGEAR router's administration page: `routerlogin.net`. The username and password for the router are written on a sticky note attached to the router.
+
+2. Some fancier routers support "DNS hostname forwarding" but ours does not. So once static IPs have been assigned to all the devices on the network that need to communicate over ROS, each device must have IPs resolved to hostnames manually inside the `/etc/hosts` file for linux based systems. The lines to add to the `/etc/hosts` file are in `v2v-comm-v2/network_config/hosts.txt`. In order to append the `hosts.txt` file to `/etc/hosts` run:
+
+`cat hosts.txt | sudo tee -a /etc/hosts` from the `network_config` directory of this repo. 
+
+**Note:** this is already done for you in the latest version of the custom v2v raspberry pi image.
+
+3. Finally, the ROS environment variables for each device must be set appropriately (so all devices present their hostname correctly and so that all devices can locate the master).
+
+A script for setting these environment variables is in `v2v-comm-v2/network_config/set_ros_env.sh`. To source this shell script every time you open a terminal window, add it to the .bashrc of all devices on the network. This is done already in the v2v pi image, but you'll have to add it to your machine's .bashrc.
+
+`vim ~/.bashrc` to open the .basrc file in vim
+
+and add the following line (where /PATH/TO/ is the path to this git repo on your machine)
+
+`source ~/PATH/TO/v2v-comm-v2/network_config/set_ros_env.sh`
+
+**Note:** a helper script called `print_ros_env.sh` provided in the same directory echos the environment variables currently set to be sure they've been correctly set if you're unsure.
+
+4. To confirm ROS is correctly communicating, try running a talker on your local machine (where the ROS core is located), and a listener on a pi.
+
+#### On your Machine
+
+`roscore`
+
+`rosrun rospy_tutorials talker.py`
+
+#### On the Pi
+
+SSH in to the pi first, then:
+
+`rostopic list`
+
+The pi should find master and list `/chatter` as a topic a long with the `/rosout` logging topics, then
+
+`rosrun rospy_tutorials listener.py`
+
+The output should start flowing.
